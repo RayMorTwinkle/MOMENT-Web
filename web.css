@@ -1,0 +1,26 @@
+/* Web-only responsive adaptation; colors are emitted from design/tokens.json. */
+html,body{min-height:100%;overscroll-behavior:none}
+body{height:100dvh}
+#app{height:100%;min-height:0}
+#wordTap{touch-action:manipulation}
+#meaning{max-width:420px}
+#canvas{max-width:680px;max-height:560px}
+#stats,#settings{padding-inline:max(26px,calc((100% - 520px)/2))}
+#settings .settingline{min-height:48px}
+#settings input:disabled{opacity:.5}
+#web-storage-note{font-size:12px;color:var(--muted);line-height:1.6}
+#canvas:focus-visible{outline:2px solid var(--muted);outline-offset:4px}
+@media(min-width:768px){
+ header{height:86px;padding-inline:32px}
+ .space{inset:86px 92px 104px 92px}
+ #rail{right:32px}
+ #english{font-size:clamp(42px,5vw,66px)}
+ #meaning{font-size:19px}
+ #restTap{gap:24px}
+ #scene{width:min(100%,360px)}
+ #restTitle{font-size:30px}
+ #restText{font-size:16px;max-width:330px}
+ #play .hint{bottom:0}
+ footer{bottom:20px}
+}
+@media(max-height:480px){.space{inset:48px 60px 60px 16px}header{height:48px}#rail{right:12px}footer{bottom:4px}}

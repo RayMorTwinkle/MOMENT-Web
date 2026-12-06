@@ -1,0 +1,6 @@
+body[data-mode="0"][data-theme="light"]{--bg:#f3f1e8;--fg:#414a3d;--muted:#757e70;--rail:#e0e5d7;}
+body[data-mode="0"][data-theme="dark"]{--bg:#292f2a;--fg:#dfe5d8;--muted:#b1bfac;--rail:#39443a;}
+body[data-mode="1"][data-theme="light"]{--bg:#f0eae2;--fg:#5b5046;--muted:#827569;--rail:#e4d9ca;}
+body[data-mode="1"][data-theme="dark"]{--bg:#302b27;--fg:#eaded1;--muted:#c0ad9c;--rail:#494039;}
+body[data-mode="2"][data-theme="light"]{--bg:#e7eff3;--fg:#3e596a;--muted:#627d8d;--rail:#d5e2ea;}
+body[data-mode="2"][data-theme="dark"]{--bg:#28343c;--fg:#d9e8ed;--muted:#b2ccd7;--rail:#3b4e58;}
