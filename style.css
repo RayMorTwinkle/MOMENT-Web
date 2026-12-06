@@ -3,3 +3,15 @@
 body[data-theme="dark"]{--bg:#292f2a;--fg:#dfe5d8;--muted:#b1bfac;--rail:#39443a}body[data-theme="dark"][data-mode="1"]{--bg:#302b27;--fg:#eaded1;--muted:#c0ad9c;--rail:#494039}body[data-theme="dark"][data-mode="2"]{--bg:#28343c;--fg:#d9e8ed;--muted:#b2ccd7;--rail:#3b4e58}body[data-theme="dark"] main{background:radial-gradient(ellipse at 20% 15%,#ffffff0b,transparent 65%)}body[data-theme="dark"] #rail button.active{background:#ffffff18}
 
 .pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px}.pagehead button{width:44px;height:44px;font-size:25px}.pagehead span{font-size:15px;color:var(--muted)}#settings{position:absolute;inset:0;background:var(--bg);z-index:6;padding:24px 26px;overflow:auto;overscroll-behavior:contain}#settings[hidden]{display:none}.settingsbody{padding-bottom:28px}.settingsbody h2{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.13em;margin:28px 0 10px}.settingline{display:flex;justify-content:space-between;align-items:center;min-height:43px;gap:12px;font-size:14px;border-bottom:1px solid #89938225;width:100%;text-align:left}.settingline input[type=checkbox]{width:21px;height:21px;accent-color:#82977c;flex:none}.settingline select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid #89938266;padding:5px;border-radius:6px}.settingline input[type=range]{flex:1;min-width:0;accent-color:#82977c}.settingline span:last-child{color:var(--muted);flex:none}.subtle{font-size:12px;color:var(--muted);line-height:1.6}.action{padding:10px 0}#ratioBar{height:8px;display:flex;border-radius:10px;overflow:hidden;margin:16px 0}body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!important;transition:none!important}body[data-theme="light"][data-mode="0"]{--bg:#f3f1e8;--fg:#414a3d;--muted:#757e70;--rail:#e0e5d7}body[data-theme="light"][data-mode="1"]{--bg:#f0eae2;--fg:#5b5046;--muted:#827569;--rail:#e4d9ca}body[data-theme="light"][data-mode="2"]{--bg:#e7eff3;--fg:#3e596a;--muted:#627d8d;--rail:#d5e2ea}body[data-theme="light"] #rail button.active{background:#ffffffb3}
+
+/* No outgoing gloss animation: hidden means absent, immediately. */
+#meaning:not(.revealed){visibility:hidden;opacity:0;transition:none}
+#meaning.revealed{visibility:visible;animation:gloss-in .36s ease-out both}
+.word-enter{animation:word-in .32s cubic-bezier(.2,.65,.3,1) both}
+@keyframes word-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes gloss-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#scene{display:block;aspect-ratio:300/230;flex-shrink:1}
+#scene svg{display:block;width:100%;height:100%;stroke:none;overflow:visible}
+.scene-enter{animation:word-in .45s ease-out both}
+body[data-theme="dark"] #scene svg{filter:brightness(.77) saturate(.8)}
+#canvas{cursor:crosshair}

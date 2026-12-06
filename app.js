@@ -26,8 +26,22 @@ function save(){try{const cutoff=C.dayKey(now()-400*86400000);for(const k of Obj
 function account(){if(active&&started&&!stats){const t=now();C.addTime(s,s.mode,started,t);started=t}}
 function currentBucket(){return C.bucket(s,now())}
 function markWord(){const word=s.wordId;if(!s.revealed){s.revealed=true;currentBucket().words++;s.seen[word]=(s.seen[word]||0)+1;s.history[word]=now()}}
-function renderWord(){if(!pool.some(w=>w.id===s.wordId))chooseWord();const w=byId.get(s.wordId)||pool[0];$('english').textContent=w.word;$('meaning').textContent=w.meaning;$('meaning').classList.toggle('revealed',s.revealed);$('meaning').setAttribute('aria-hidden',String(!s.revealed));$('wordTap').setAttribute('aria-label',s.revealed?w.word+'，'+w.meaning+'，下一个词':w.word+'，显示释义');$('wordHint').textContent=s.revealed?'':'轻触'}
-function renderRest(){let r=RESTS[s.rest%RESTS.length];$('restTitle').textContent=r[0];$('restText').textContent=r[1];$('scene').style.filter={cloud:'none',body:'hue-rotate(33deg) saturate(.55)',land:'hue-rotate(300deg) saturate(.55)',moon:'brightness(.83) saturate(.55)',water:'hue-rotate(7deg)'}[r[2]]||'none'}
+let renderedWord=null,renderedRest=null;
+function renderWord(){
+ if(!pool.some(w=>w.id===s.wordId))chooseWord();
+ const w=byId.get(s.wordId)||pool[0],meaning=$('meaning'),english=$('english'),changed=renderedWord!==w.id;
+ // Remove stale gloss before changing the word. Hidden text is not present in the DOM.
+ if(changed||!s.revealed){meaning.classList.remove('revealed');meaning.textContent='';meaning.setAttribute('aria-hidden','true')}
+ if(changed){english.textContent=w.word;renderedWord=w.id;english.classList.remove('word-enter');void english.offsetWidth;english.classList.add('word-enter')}
+ if(s.revealed){meaning.textContent=w.meaning;meaning.setAttribute('aria-hidden','false');meaning.classList.add('revealed')}
+ $('wordTap').setAttribute('aria-label',s.revealed?w.word+'，'+w.meaning+'，下一个词':w.word+'，显示释义');$('wordHint').textContent=s.revealed?'':'轻触';
+}
+function renderRest(){
+ const i=s.rest%RESTS.length,r=RESTS[i],id=REST_SCENE_IDS[i];
+ if(renderedRest===id)return;
+ renderedRest=id;$('restTitle').textContent=r[0];$('restText').textContent=r[1];
+ const scene=$('scene');scene.innerHTML=REST_SCENES[id];scene.dataset.scene=id;scene.classList.remove('scene-enter');void scene.offsetWidth;scene.classList.add('scene-enter');
+}
 function render(){document.body.dataset.mode=s.mode;['word','play','rest'].forEach((id,i)=>$(id).hidden=i!==s.mode);document.querySelectorAll('#rail button').forEach((b,i)=>{b.classList.toggle('active',i===s.mode);b.setAttribute('aria-pressed',i===s.mode)});renderWord();renderRest();$('toyName').textContent=Toys.names[s.toy%Toys.names.length];Toys.stop();if(active&&s.mode===1&&!stats)Toys.start(s.toy%Toys.names.length);appearance()}
 function setMode(i){if(i===s.mode)return;feedback();account();s.mode=i;started=now();if(i===1)currentBucket().toys++;if(i===2)currentBucket().rests++;render();save()}
 function next(){feedback();if(s.mode===0){chooseWord();renderWord()}else if(s.mode===1){s.toy=(s.toy+1)%Toys.names.length;currentBucket().toys++;$('toyName').textContent=Toys.names[s.toy];if(active)Toys.start(s.toy)}else{s.rest=(s.rest+1)%RESTS.length;currentBucket().rests++;renderRest()}save()}
